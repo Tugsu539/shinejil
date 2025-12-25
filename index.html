@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<title>Шинэ жилийн мэндчилгээ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #0b0c1a, #1a1c40);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f7f1e3;
+    overflow: hidden;
+    position: relative;
+}
+
+.card {
+    background: rgba(30, 18, 52, 0.8);
+    padding: 40px 50px;
+    max-width: 440px;
+    text-align: center;
+    border-radius: 30px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #f8c471;
+    text-shadow: 0 0 10px #f8c471;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #d4ac0d;
+    font-weight: 600;
+    text-shadow: 0 0 8px #d4ac0d;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #f3f0f0cc;
+}
+
+/* Snowflake */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: #f0e9e9cc;
+    font-size: 1.2em;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 0 1px #fff);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Twinkling stars background */
+@keyframes twinkle {
+    0%, 100% {opacity: 0.3;}
+    50% {opacity: 1;}
+}
+
+.star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.star:nth-child(1) {
+    width: 2px; height: 2px; top: 15%; left: 10%; animation-delay: 0s;
+}
+.star:nth-child(2) {
+    width: 3px; height: 3px; top: 40%; left: 70%; animation-delay: 1.2s;
+}
+.star:nth-child(3) {
+    width: 1.5px; height: 1.5px; top: 65%; left: 25%; animation-delay: 2.5s;
+}
+.star:nth-child(4) {
+    width: 2.5px; height: 2.5px; top: 80%; left: 85%; animation-delay: 0.7s;
+}
+.star:nth-child(5) {
+    width: 2px; height: 2px; top: 30%; left: 45%; animation-delay: 1.5s;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h1>Шинэ жилийн мэнд хүргэе!</h1>
+    <h2>Хүндэт Цэнд Аюуш багш аа</h2>
+    <p>Ирж буй шинэ он танд аз жаргал, эрүүл энх, амжилт бүтээлээр дүүрэн байх болтугай.</p>
+    <p>Бидэнд мэдлэг, урам зориг хайрлаж, үргэлж чиглүүлж байдагт гүн талархал илэрхийлье.</p>
+    <p>Таны амьдралд шинэ жил бүр улам их гэрэл гэгээ, аз жаргал авчрах болтугай.</p>
+    <p>❄️ Сурагчаас нъ ❄️</p>
+</div>
+
+<!-- Snowflakes -->
+<script>
+function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.className = "snowflake";
+    snowflake.innerHTML = "❄️";
+
+    snowflake.style.left = Math.random() * window.innerWidth + "px";
+    snowflake.style.fontSize = (Math.random() * 12 + 12) + "px";
+    snowflake.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    snowflake.style.opacity = Math.random();
+
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+        snowflake.remove();
+    }, 10000);
+}
+
+setInterval(createSnowflake, 200);
+
+// Twinkling stars
+
+const starCount = 5;
+for(let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.width = (Math.random() * 3 + 1) + "px";
+    star.style.height = star.style.width;
+    star.style.animationDelay = (Math.random() * 3) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
